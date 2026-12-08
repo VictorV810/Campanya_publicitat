@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111914">
+<title>EL TEU TEMPS — Wrapped</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#111914;--panel:#1b261f;--panel2:#243128;--cream:#f1eddf;--muted:#aab5a8;--gold:#d0b078;--sage:#9cac91;--line:#39483c;--ink:#172019}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:58px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#111914eF;backdrop-filter:blur(14px);z-index:5}.brand{font:700 14px 'Space Grotesk';letter-spacing:.04em}.brand span{color:var(--gold)}.counter{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.progress{height:3px;background:#29362d}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+main{max-width:1000px;margin:auto;padding:0 6vw}.screen{display:none;min-height:calc(100vh - 60px);padding:62px 0 76px;animation:enter .4s ease}.screen.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font:700 10px 'Space Grotesk';letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:17px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.06em}h1{font-size:clamp(54px,9vw,100px);line-height:.92;margin-bottom:22px}h1 em{font-style:normal;color:var(--gold)}h2{font-size:clamp(36px,6vw,62px);line-height:1;margin-bottom:14px}.lead{max-width:560px;color:#c5cec2;font-size:17px}
+.hero{min-height:70vh;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.art{height:360px;display:grid;place-items:center;position:relative}.orbit{display:none}.sun{display:none}.orbit-label{position:absolute;background:var(--sage);color:var(--ink);font:700 11px 'Space Grotesk';padding:9px 13px;transform:rotate(-8deg);right:0;top:35px}.orbit-label.bottom{right:auto;left:0;top:auto;bottom:40px;background:var(--gold);transform:rotate(6deg)}
+.screen{transition:filter .35s ease}.panel,.experience,.option,.ticket,.card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease}.panel:hover{border-color:#647660;box-shadow:0 18px 48px #0002}.experience:hover,.option:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px #0003}.btn{border:0;border-radius:30px;background:var(--gold);color:var(--ink);padding:14px 22px;font:700 12px 'Space Grotesk';letter-spacing:.03em;transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.08);box-shadow:0 10px 24px #d0b07830}.btn:active{transform:translateY(0) scale(.99)}.field input:hover,.field select:hover,.experience select:hover{border-color:#82917d}.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--cream)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.tiny{font-size:11px;color:var(--muted);margin-top:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:25px}.step{font:700 11px 'Space Grotesk';color:var(--muted);white-space:nowrap}.intro{max-width:670px;color:var(--muted);margin-bottom:25px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}.muted{color:var(--muted)}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}.field input,.field select{width:100%;background:#111914;color:var(--cream);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+.hour-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.hour-line{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:center}.hour-line label{font-size:13px}.hour-line input{width:100%;background:#111914;color:var(--cream);border:1px solid var(--line);border-radius:9px;padding:9px}.meter{height:7px;border-radius:8px;background:#39483c;overflow:hidden;margin-top:7px}.meter span{height:100%;display:block;background:var(--gold);width:0;transition:width .2s}.hours-total{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.hours-total strong{font:700 32px 'Space Grotesk';color:var(--gold)}
+.experiences{display:grid;grid-template-columns:1fr 1fr;gap:10px}.experience{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:15px;display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center}.experience b{display:block;font-size:14px}.experience small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.experience .price{font:700 12px 'Space Grotesk';color:var(--gold);text-align:right}.experience.free .price{color:var(--sage)}.experience select{background:#111914;color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;grid-column:1/-1}
+.note{font-size:11px;color:var(--muted);margin-top:13px}
+.ticket{background:#f0ecdf;color:#1b241d;max-width:560px;margin-top:22px;padding:22px 24px;position:relative;border-radius:3px;box-shadow:0 12px 30px #0003}.ticket:before,.ticket:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--bg);top:50%;transform:translateY(-50%)}.ticket:before{left:-9px}.ticket:after{right:-9px}.ticket-top{text-align:center;border-bottom:1px dashed #9a9b8e;padding-bottom:12px}.ticket-top b{font:700 17px 'Space Grotesk';letter-spacing:.04em}.ticket-top small{display:block;font-size:9px;letter-spacing:.18em;margin-top:3px}.ticket-list{margin:12px 0}.ticket-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #c3c0b3;font-size:12px}.ticket-total{display:flex;justify-content:space-between;font:700 14px 'Space Grotesk';padding-top:10px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--cream);min-height:62px;display:flex;align-items:center;gap:10px}.option .symbol{font-size:19px;color:var(--gold)}.option.selected{border-color:var(--gold);background:#2b382d;box-shadow:inset 0 0 0 1px var(--gold)}.limit{font-size:12px;color:var(--muted);margin:0 0 13px}
+.result-cover{background:var(--gold);color:var(--ink);border-radius:25px;padding:clamp(25px,5vw,48px);position:relative;overflow:hidden}.result-cover .eyebrow{color:#384537}.result-cover h2{font-size:clamp(55px,10vw,95px);margin:25px 0 14px;line-height:.88}.result-cover p{max-width:520px}.result-cover:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #172019;border-radius:50%;right:-75px;bottom:-130px;opacity:.12}
+.result-character{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:26px;margin:18px 0 30px;padding:24px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(135deg,#1d2b21,#26372b)}.mascot{width:190px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f1dfb2,#c7a86f 70%);box-shadow:0 18px 50px #0004;position:relative;overflow:hidden}.mascot:before,.mascot:after{content:'';position:absolute;border:1px solid #17201935;border-radius:50%;inset:14px}.mascot:after{inset:27px;border-style:dashed}.mascot-icon{font-size:76px;z-index:1;filter:drop-shadow(0 5px 5px #0002)}.result-character h3{font-size:clamp(28px,4vw,42px);margin:8px 0}.result-character p{color:#c3cec1;margin:0;max-width:560px}.scroll-hint{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:26px 0 10px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.card{padding:22px;border-radius:18px;min-height:205px;opacity:.13;filter:blur(2px);transform:translateY(22px);transition:opacity .7s ease,filter .7s ease,transform .7s ease,box-shadow .25s ease}.card.revealed{opacity:1;filter:none;transform:none}.card:hover{box-shadow:0 18px 38px #0004;transform:translateY(-4px)}.card:nth-child(2){background:#9eae91}.card:nth-child(3){background:#c9b68f}.card:nth-child(4){background:#e8dfc9}.card:nth-child(5){background:#26362b;color:var(--cream)}.card:nth-child(6){background:#d0b078}.card small{font:700 9px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;opacity:.72}.card h3{font-size:clamp(23px,3vw,34px);line-height:1.02;margin:13px 0 7px}.card p{font-size:12px;line-height:1.5;margin:0;max-width:420px}.card{background:#d9d5c6;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}.card .stat{font:700 12px 'Space Grotesk';margin-top:16px;letter-spacing:.06em}
+footer{text-align:center;padding:25px;color:#778477;font-size:10px;letter-spacing:.12em}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:30px;font-size:12px;font-weight:700;display:none;z-index:9}.toast.show{display:block}
+@media(max-width:700px){.clock-face{transform:scale(.88)}.result-character{grid-template-columns:1fr;text-align:center;justify-items:center}.mascot{width:155px}.hero{grid-template-columns:1fr;min-height:auto}.art{height:250px;grid-row:1}.orbit{width:210px}.sun{width:65px;height:65px}.head{align-items:start;flex-direction:column}.hour-grid,.experiences,.options,.cards{grid-template-columns:1fr}.screen{padding-top:42px}.experience{grid-template-columns:1fr 80px}}
+
+#emberGlow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#d0b07820,transparent 72%)}
+#flameCursor{position:fixed;left:var(--mx,50%);top:var(--my,50%);width:34px;height:48px;pointer-events:none;z-index:8;transform:translate(-50%,-70%);opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 12px #d0b07855)}
+#flameCursor:before{content:"";position:absolute;left:8px;top:7px;width:18px;height:31px;border-radius:70% 20% 65% 45%;background:linear-gradient(160deg,#fff0b5 0%,#e7b45e 48%,#b86b36 100%);transform:rotate(12deg);animation:flameFlicker .8s ease-in-out infinite alternate}
+#flameCursor:after{content:"";position:absolute;left:13px;top:18px;width:8px;height:16px;border-radius:70% 25% 60% 40%;background:#fff1c8;filter:blur(1px);animation:flameFlicker .55s ease-in-out infinite alternate-reverse}
+body.pointer-active #flameCursor{opacity:.9}
+@keyframes flameFlicker{from{transform:rotate(8deg) scale(.92) translateY(1px)}to{transform:rotate(-8deg) scale(1.08) translateY(-2px)}}
+main,header,.progress,footer{position:relative;z-index:1}
+.clock-art{isolation:isolate}
+.clock-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#d0b07812;filter:blur(34px)}
+.clock-face{position:relative;width:230px;height:230px;border:1px solid #d0b0789c;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1b261f 0 61%,#d0b07812 62% 63%,transparent 64%);box-shadow:0 22px 55px #0004,inset 0 0 35px #d0b0780b}
+.clock-face:before{content:"";position:absolute;inset:13px;border:1px solid #d0b07845;border-radius:50%}
+.clock-tick{position:absolute;width:2px;height:8px;background:#d0b078;top:10px;left:calc(50% - 1px);transform-origin:1px 105px}
+.clock-tick.t2{transform:rotate(30deg)}.clock-tick.t3{transform:rotate(60deg)}.clock-tick.t4{transform:rotate(90deg)}
+.clock-tick.t5{transform:rotate(120deg)}.clock-tick.t6{transform:rotate(150deg)}.clock-tick.t7{transform:rotate(180deg)}.clock-tick.t8{transform:rotate(210deg)}
+.clock-tick.t9{transform:rotate(240deg)}.clock-tick.t10{transform:rotate(270deg)}.clock-tick.t11{transform:rotate(300deg)}.clock-tick.t12{transform:rotate(330deg)}
+.clock-hand{position:absolute;left:calc(50% - 1px);bottom:50%;width:2px;height:73px;background:var(--gold);border-radius:3px;transform-origin:bottom;animation:clockTurn 18s linear infinite}
+.clock-hand.short{height:52px;width:3px;background:#f1eddf;animation-duration:216s}
+.clock-pin{position:absolute;width:9px;height:9px;border-radius:50%;background:#f1eddf;border:2px solid var(--gold);z-index:2}
+@keyframes clockTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.clock-hand{animation:none}#flameCursor:before,#flameCursor:after{animation:none}}}
+
+
+</style>
+</head>
+<body>
+<div id="emberGlow" aria-hidden="true"></div><div id="flameCursor" aria-hidden="true"></div>
+<header><div class="brand">EL TEU TEMPS<span> ✳</span></div><div class="counter" id="counter">UNA EXPERIÈNCIA · 6 MOMENTS</div></header>
+<div class="progress"><span id="progressBar"></span></div>
+<main>
+<section class="screen active" id="start">
+ <div class="hero">
+  <div><div class="eyebrow">UNA PAUSA · UNA MIRADA DIFERENT</div><h1>La teva vida.<br><em>En moments.</em></h1><p class="lead">El temps passa. Però en què el vols invertir? Descobreix què valores, què tries i què hi ha darrere dels teus hàbits de consum.</p><div class="actions"><button class="btn" onclick="go(1)">Començar el recorregut ↗</button></div><p class="tiny">6 moments · Sense respostes correctes · Les dades s’utilitzen exclusivament per elaborar el teu resultat</p></div>
+  <div class="art clock-art" aria-label="Rellotge minimalista animat">
+    <div class="clock-glow"></div><div class="clock-face">
+      <i class="clock-tick"></i><i class="clock-tick t2"></i><i class="clock-tick t3"></i><i class="clock-tick t4"></i>
+      <i class="clock-tick t5"></i><i class="clock-tick t6"></i><i class="clock-tick t7"></i><i class="clock-tick t8"></i>
+      <i class="clock-tick t9"></i><i class="clock-tick t10"></i><i class="clock-tick t11"></i><i class="clock-tick t12"></i>
+      <span class="clock-hand"></span><span class="clock-hand short"></span><span class="clock-pin"></span>
+    </div><div class="orbit-label">EL TEU TEMPS</div><div class="orbit-label bottom">ÉS LIMITAT</div>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="s1">
+ <div class="head"><div><div class="eyebrow">01 / EL TEU DIA</div><h2>Les teves 24 hores</h2></div><div class="step">01 — 06</div></div>
+ <p class="intro">Un dia té 24 hores. Com les reparteixes habitualment?</p>
+ <div class="panel">
+  <div class="hour-grid" id="hourGrid">
+   <div class="hour-line"><div><label for="sleep">Dormir</label><div class="meter"><span id="bar-sleep"></span></div></div><input id="sleep" type="number" min="0" max="24" step=".5" value="0"></div>
+   <div class="hour-line"><div><label for="study">Estudiar / treballar</label><div class="meter"><span id="bar-study"></span></div></div><input id="study" type="number" min="0" max="24" step=".5" value="0"></div>
+   <div class="hour-line"><div><label for="screens">Pantalles i xarxes</label><div class="meter"><span id="bar-screens"></span></div></div><input id="screens" type="number" min="0" max="24" step=".5" value="0"></div>
+   <div class="hour-line"><div><label for="friends">Amics i família</label><div class="meter"><span id="bar-friends"></span></div></div><input id="friends" type="number" min="0" max="24" step=".5" value="0"></div>
+   <div class="hour-line"><div><label for="hobby">Aficions / esport</label><div class="meter"><span id="bar-hobby"></span></div></div><input id="hobby" type="number" min="0" max="24" step=".5" value="0"></div>
+   <div class="hour-line"><div><label for="other">Àpats / trajectes / altres</label><div class="meter"><span id="bar-other"></span></div></div><input id="other" type="number" min="0" max="24" step=".5" value="0"></div>
+  </div>
+  <div class="hours-total"><div><div class="eyebrow" style="margin:0">TEMPS REPARTIT</div><div class="muted" id="hoursStatus">Et queden 0 hores.</div></div><strong id="totalHours">24 h</strong></div>
+ </div>
+ <div class="actions"><button class="btn" onclick="go(2)">Continuar →</button></div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="head"><div><div class="eyebrow">02 / LA TEVA CASA DURANT UN MES</div><h2>Un mes, una casa,<br>mil possibilitats.</h2></div><div class="step">02 — 06</div></div>
+ <p class="intro">Imagina que vius durant un mes en una casa de base: no pots sortir-ne i estàs sol. Pots afegir-hi quatre coses per fer que aquell mes sigui com tu voldries. Ordena les vuit opcions de la més important (1) a la menys important (8).</p>
+ <div class="experiences" id="experienceList">
+  <div class="experience" data-id="friends"><div><b>Passar una estona amb amics o familiars</b><small>Conversar, jugar o compartir una estona</small></div><div class="price">GRATIS</div><select aria-label="Posició amics"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="trip"><div><b>Fer un passeig pel bosc</b><small>Desconnectar i gaudir de la natura</small></div><div class="price">GRATIS</div><select aria-label="Posició excursió"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="speaker"><div><b>Un altaveu per escoltar la teva música</b><small>Una bona manera de posar banda sonora als dies</small></div><div class="price">≈ 120 €</div><select aria-label="Posició altaveu"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="boardgames"><div><b>Una col·lecció de jocs de taula</b><small>Jocs per compartir quan vinguin els amics</small></div><div class="price">≈ 180 €</div><select aria-label="Posició jocs de taula"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="pool"><div><b>Una piscina a la casa</b><small>Per nedar, refrescar-te i passar-hi les estones lliures</small></div><div class="price">≈ 3.500 €</div><select aria-label="Posició piscina"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="garden"><div><b>Un jardí bonic amb plantes i mobiliari</b><small>Un espai verd per cuidar i gaudir</small></div><div class="price">≈ 650 €</div><select aria-label="Posició jardí"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="wardrobe"><div><b>Una col·lecció immensa de roba i sabates</b><small>Un armari ple de peces de totes les marques</small></div><div class="price">≈ 8.000 €</div><select aria-label="Posició roba"><option value="">Posició…</option></select></div>
+  <div class="experience" data-id="jewels"><div><b>Una col·lecció de joies i rellotges de luxe</b><small>Joies especials, rellotges i accessoris exclusius</small></div><div class="price">≈ 15.000 €</div><select aria-label="Posició joies"><option value="">Posició…</option></select></div>
+ </div>
+ <p class="note">Els imports són orientatius. Compara experiències, comoditats i compres materials de luxe; el tiquet només suma les quatre opcions del teu top 4.</p>
+ <div class="ticket" id="ticketPreview"><div class="ticket-top"><b>EL TEU TIQUET DE LA CASA</b><small>NOMÉS LES 4 OPCIONS DEL TOP 4 S'INCLOUEN</small></div><div class="ticket-list" id="ticketRows"><div class="ticket-line"><span>Ordena les vuit opcions per veure el teu top 4</span><b>—</b></div></div><div class="ticket-total"><span>TOTAL DEL TEU TOP 4</span><span id="ticketTotal">—</span></div></div>
+ <div class="actions"><button class="btn ghost" onclick="go(1)">← Enrere</button><button class="btn" onclick="go(3)">Continuar →</button></div>
+</section>
+
+<section class="screen" id="s3">
+ <div class="head"><div><div class="eyebrow">03 / EL TEMPS COMPARTIT</div><h2>Amb qui voldries<br>tenir més moments?</h2></div><div class="step">03 — 06</div></div>
+ <p class="intro">Pensa en algú important. A partir de la vostra rutina actual, calcula quantes hores podríeu compartir al llarg dels anys que has imaginat.</p>
+ <div class="panel"><div class="hour-grid">
+  <div class="field"><label for="personName">Amb qui vols fer el càlcul?</label><input id="personName" placeholder="La meva àvia, un amic..."></div>
+  <div class="field"><label for="yourAge">La teva edat</label><input id="yourAge" type="number" min="1" max="110" placeholder="Ex. 16"></div>
+  <div class="field"><label for="personAge">Edat d'aquesta persona</label><input id="personAge" type="number" min="1" max="110" placeholder="Ex. 72"></div>
+  <div class="field"><label for="meetings">Quantes vegades us veieu per setmana?</label><input id="meetings" type="number" min="0" max="100" step=".5" value="2"></div>
+  <div class="field"><label for="hoursTogether">Quantes hores cada vegada?</label><input id="hoursTogether" type="number" min=".1" max="24" step=".5" value="3"></div>
+  <div class="field"><label for="yearsMore">Durant quants anys imagines mantenir aquesta rutina?</label><input id="yearsMore" type="number" min="0" max="100" value="20"></div>
+ </div><button class="btn" onclick="calcTime()">Veure què sumen aquestes estones</button><div class="panel" id="timeResult" style="display:none;margin-top:18px;background:#243128"><div class="eyebrow">LES HORES QUE PODRÍEU COMPARTIR</div><h3 id="timeHours" style="font:700 clamp(32px,6vw,54px) 'Space Grotesk';color:var(--gold);margin:0 0 8px"></h3><p id="timeText" class="muted" style="margin:0"></p></div></div>
+ <div class="actions"><button class="btn ghost" onclick="go(2)">← Enrere</button><button class="btn" onclick="go(4)">Continuar →</button></div>
+</section>
+
+<section class="screen" id="s4">
+ <div class="head"><div><div class="eyebrow">04 / ALLÒ ESSENCIAL</div><h2>Si tornessis a viure la teva vida...</h2></div><div class="step">04 — 06</div></div>
+ <p class="intro">Quines coses no deixaries fora? Tria'n només tres.</p>
+ <p class="limit" id="pharaohCount">0 / 3 seleccionades</p>
+ <div class="options" id="pharaohOptions">
+   <button class="option" data-value="El meu mòbil i les meves converses"><span class="symbol">▣</span>El meu mòbil i les meves converses</button>
+   <button class="option" data-value="La meva roba preferida"><span class="symbol">◇</span>La meva roba preferida</button>
+   <button class="option" data-value="Les meves joies o accessoris especials"><span class="symbol">✧</span>Les meves joies o accessoris especials</button>
+   <button class="option" data-value="El meu ordinador o consola"><span class="symbol">▤</span>El meu ordinador o consola</button>
+   <button class="option" data-value="Les meves fotografies i vídeos"><span class="symbol">▧</span>Les meves fotografies i vídeos</button>
+   <button class="option" data-value="La meva mascota"><span class="symbol">♧</span>La meva mascota</button>
+   <button class="option" data-value="Les meves amistats"><span class="symbol">♡</span>Les meves amistats</button>
+   <button class="option" data-value="La meva família"><span class="symbol">⌂</span>La meva família</button>
+   <button class="option" data-value="El meu instrument o equip per a la meva afició"><span class="symbol">♫</span>El meu instrument o equip per a la meva afició</button>
+   <button class="option" data-value="Un objecte especial d'un viatge"><span class="symbol">⌁</span>Un objecte especial d'un viatge</button>
+  </div>
+ <div class="actions"><button class="btn ghost" onclick="go(3)">← Enrere</button><button class="btn" onclick="go(5)">Continuar →</button></div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="head"><div><div class="eyebrow">05 / ELS HÀBITS</div><h2>Els teus hàbits de consum</h2></div><div class="step">05 — 06</div></div>
+ <p class="intro">Observa els teus hàbits: quan compres, quant acostumes a gastar i què desperta les ganes de comprar.</p>
+ <div class="panel">
+  <div class="field"><label for="frequency">Cada quan acostumes a comprar coses per a tu?</label><select id="frequency"><option value="">Tria una opció</option><option>Un cop per setmana o més</option><option>Un parell de cops al mes</option><option>Un cop al mes</option><option>Només de tant en tant</option></select></div>
+  <div class="field"><label for="spending">Quant gastes aproximadament cada vegada?</label><select id="spending"><option value="">Tria una franja</option><option>Menys de 10 €</option><option>Entre 10 i 30 €</option><option>Entre 30 i 60 €</option><option>Més de 60 €</option><option>Depèn molt del que compro</option><option>No ho sé / prefereixo no dir-ho</option></select></div>
+  <div class="field"><label for="need">Quan compres, fins a quin punt creus que és necessari?</label><select id="need"><option value="">Tria una opció</option><option>Gairebé sempre ho necessito</option><option>Sovint ho necessito</option><option>Una barreja de necessitat i caprici</option><option>Sovint és un caprici</option><option>No m'ho plantejo gaire</option></select></div>
+ </div>
+ <div style="margin:25px 0 13px"><div class="eyebrow">QUÈ ACTIVA EL DESIG?</div><h3 style="font-size:clamp(23px,4vw,34px);margin-bottom:8px">Quan tens moltes ganes de comprar alguna cosa, què acostuma a provocar aquest desig?</h3></div>
+ <div class="options" id="triggers">
+  <button class="option" data-value="Ho veig a les xarxes socials"><span class="symbol">◎</span>Ho veig a les xarxes socials</button>
+  <button class="option" data-value="Altres persones ho tenen"><span class="symbol">◈</span>Altres persones ho tenen</button>
+  <button class="option" data-value="S'ha posat de moda"><span class="symbol">✧</span>S'ha posat de moda</button>
+  <button class="option" data-value="M'avorreixo"><span class="symbol">◌</span>M'avorreixo</button>
+  <button class="option" data-value="Vull premiar-me"><span class="symbol">♡</span>Vull premiar-me</button>
+  <button class="option" data-value="Realment ho necessito"><span class="symbol">✓</span>Realment ho necessito</button>
+  <button class="option" data-value="Fa temps que ho vull i m'ho he pensat"><span class="symbol">⌁</span>Fa temps que ho vull i m'ho he pensat</button>
+ </div>
+ <div class="actions"><button class="btn ghost" onclick="go(4)">← Enrere</button><button class="btn" onclick="buildWrap()">Veure el meu Wrapped ✦</button></div>
+</section>
+
+<section class="screen" id="result">
+ <div class="result-cover"><div class="eyebrow">EL TEU TEMPS · WRAPPED PERSONAL</div><div id="resultName" style="font:700 11px 'Space Grotesk';letter-spacing:.14em">LA TEVA HISTÒRIA</div><h2 id="personaTitle">El que<br>importa.</h2><p id="personaLine">Una mirada al que valores, al temps que tens i a les decisions que prens.</p></div>
+ <div class="result-character"><div class="mascot"><span class="mascot-icon" id="mascotIcon">✦</span></div><div><div class="eyebrow">EL TEU PERFIL</div><h3 id="mascotTitle">Una lectura de les teves tries</h3><p id="mascotDesc">Aquest perfil resumeix les teves respostes, però no et defineix per complet.</p></div></div><div class="scroll-hint">↓ Baixa per descobrir què expliquen les teves eleccions</div><div class="cards" id="resultCards"></div>
+
+ <div class="panel" style="margin-top:14px"><div class="eyebrow">UNA PETITA IDEA PER AL TEU PROPER CAPÍTOL</div><h3 style="font-size:clamp(25px,4vw,38px);margin-bottom:8px">El temps també es tria.</h3><p id="recommendation" class="muted" style="margin:0"></p></div>
+ <div class="actions"><button class="btn" onclick="downloadWrappedPDF()">Descarregar PDF ↗</button><button class="btn ghost" onclick="downloadWrappedImage()">Descarregar imatge ↓</button><button class="btn ghost" onclick="location.reload()">Tornar a començar</button></div>
+ <p class="tiny">Les teves respostes es processen al teu dispositiu i no s'envien a cap servidor ni a cap altre lloc.</p>
+</section>
+</main>
+<footer>EL TEU TEMPS · UNA EXPERIÈNCIA PER ATURAR-SE I PENSAR</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+(() => {
+  const root=document.documentElement;
+  window.addEventListener('pointermove', e=>{
+    if(e.pointerType==='touch') return;
+    root.style.setProperty('--mx',e.clientX+'px');
+    root.style.setProperty('--my',e.clientY+'px');
+    document.body.classList.add('pointer-active');
+  },{passive:true});
+  window.addEventListener('pointerleave',()=>document.body.classList.remove('pointer-active'));
+})();
+
+const steps=['start','s1','s2','s3','s4','s5','result'];
+function go(n){steps.forEach((id,i)=>$('#'+id).classList.toggle('active',i===n));$('#progressBar').style.width=(n===0?0:n===6?100:(n/6*100))+'%';$('#counter').textContent=n===0?'UNA EXPERIÈNCIA · 6 MOMENTS':n===6?'EL TEU WRAPPED':`MOMENT ${n} DE 6`;window.scrollTo({top:0,behavior:'smooth'});}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+const hourIds=['sleep','study','screens','friends','hobby','other'];
+function updateHours(){
+ let vals=hourIds.map(id=>Math.max(0,Math.min(24,Number($('#'+id).value)||0)));
+ let total=vals.reduce((a,b)=>a+b,0);
+ hourIds.forEach((id,i)=>$('#bar-'+id).style.width=Math.min(vals[i]/24*100,100)+'%');
+ $('#totalHours').textContent=total.toLocaleString('ca-ES',{maximumFractionDigits:1})+' h';
+ $('#hoursStatus').textContent=total===24?'Has repartit les 24 hores.':total<24?`Et queden ${(24-total).toLocaleString('ca-ES',{maximumFractionDigits:1})} hores per assignar.`:`T'has passat ${(total-24).toLocaleString('ca-ES',{maximumFractionDigits:1})} hores.`;
+}
+hourIds.forEach(id=>$('#'+id).addEventListener('input',updateHours));updateHours();
+const experiences=[
+ {id:'friends',name:'Passar una estona amb amics o familiars',price:0,display:'GRATIS',paid:false},
+ {id:'trip',name:'Fer un passeig pel bosc',price:0,display:'GRATIS',paid:false},
+ {id:'speaker',name:'Un altaveu per escoltar música',price:120,display:'≈ 120 €',paid:true},
+ {id:'boardgames',name:'Una col·lecció de jocs de taula',price:180,display:'≈ 180 €',paid:true},
+ {id:'pool',name:'Una piscina a la casa',price:3500,display:'≈ 3.500 €',paid:true},
+ {id:'garden',name:'Un jardí amb plantes i mobiliari',price:650,display:'≈ 650 €',paid:true},
+ {id:'wardrobe',name:'Una col·lecció immensa de roba i sabates',price:8000,display:'≈ 8.000 €',paid:true},
+ {id:'jewels',name:'Una col·lecció de joies i rellotges de luxe',price:15000,display:'≈ 15.000 €',paid:true}
+];
+function initRanks(){
+ const selects=$$('#experienceList select');
+ selects.forEach(sel=>{for(let i=1;i<=8;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'a';sel.append(o)}sel.addEventListener('change',()=>{const used=selects.filter(s=>s!==sel&&s.value===sel.value&&s.value);if(used.length){used[0].value='';toast('Cada posició només es pot fer servir una vegada.')}updateTicket();});});
+}
+function ranked(){return experiences.map(e=>({ ...e,rank:Number($(`[data-id="${e.id}"] select`).value)||0})).filter(e=>e.rank).sort((a,b)=>a.rank-b.rank)}
+function updateTicket(){
+ const top4=ranked().filter(e=>e.rank<=4);$('#ticketRows').innerHTML=top4.length?top4.map(e=>`<div class="ticket-line"><span>${e.rank}. ${e.name}</span><b>${e.display}</b></div>`).join(''):'<div class="ticket-line"><span>Ordena les opcions per veure el teu top 4</span><b>—</b></div>';
+ const total=top4.filter(e=>e.paid).reduce((sum,e)=>sum+e.price,0);$('#ticketTotal').textContent=top4.length===4?total.toLocaleString('ca-ES')+' €':'—';
+}
+function calcTime(){const name=$('#personName').value.trim(),age=+$('#yourAge').value,pAge=+$('#personAge').value,meet=+$('#meetings').value,hrs=+$('#hoursTogether').value,years=+$('#yearsMore').value;if(!name||!age||!pAge||meet<0||hrs<=0||years<0||!Number.isFinite(age+pAge+meet+hrs+years)){toast('Revisa les dades abans de calcular.');return}const total=meet*hrs*52*years;$('#timeHours').textContent=Math.round(total).toLocaleString('ca-ES')+' hores';$('#timeText').textContent=`Amb ${name}, mantenint aquesta rutina durant ${years} anys, sumaríeu aproximadament ${Math.round(total/24).toLocaleString('ca-ES')} dies sencers compartits. És una estimació per reflexionar, no una predicció.`;$('#timeResult').style.display='block';}
+initRanks();
+const selectedPharaoh=new Set(), selectedTriggers=new Set();
+function setupMulti(id,set,max,countId){
+ $$('#'+id+' .option').forEach(btn=>btn.addEventListener('click',()=>{
+  const v=btn.dataset.value;
+  if(set.has(v)){set.delete(v);btn.classList.remove('selected')}
+  else if(set.size<max){set.add(v);btn.classList.add('selected')}
+  else{toast('Pots triar-ne '+max+' com a màxim.');return}
+  if(countId)$(countId).textContent=set.size+' / '+max+' seleccionades';
+ }));
+}
+setupMulti('pharaohOptions',selectedPharaoh,3,'#pharaohCount');
+setupMulti('triggers',selectedTriggers,2,null);
+function revealCards(){const cards=$$('#resultCards .card');if(!('IntersectionObserver' in window)){cards.forEach(c=>c.classList.add('revealed'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:.18});cards.forEach(c=>observer.observe(c));}
+function buildWrap(){
+ const rankedItems=ranked();
+ if(rankedItems.length!==8){toast('Ordena les vuit opcions abans de continuar.');return}
+ const vals=hourIds.map(id=>Math.max(0,Math.min(24,Number($('#'+id).value)||0)));
+ const [sleepHours,studyHours,screenHours,friendsDaily,hobbyHours,otherHours]=vals;
+ const top4=rankedItems.filter(e=>e.rank<=4),top=rankedItems[0];
+ const person=$('#personName').value.trim(),meet=Number($('#meetings').value)||0,hrs=Number($('#hoursTogether').value)||0,years=Number($('#yearsMore').value)||0;
+ const sharedHours=person?meet*hrs*52*years:0,sharedDaily=person?meet*hrs/7:0;
+ const freq=$('#frequency').value,spend=$('#spending').value,need=$('#need').value;
+ const triggers=[...selectedTriggers],values=[...selectedPharaoh];
+ const materialValues=['El meu mòbil i les meves converses','La meva roba preferida','Les meves joies o accessoris especials','El meu ordinador o consola','El meu instrument o equip per a la meva afició',"Un objecte especial d'un viatge"];
+ const nonMaterialValues=['Les meves fotografies i vídeos','La meva mascota','Les meves amistats','La meva família'];
+ const materialCount=values.filter(v=>materialValues.includes(v)).length,nonMaterialCount=values.filter(v=>nonMaterialValues.includes(v)).length;
+
+ const scores={experiencial:0,sociable:0,materialista:0,impulsiu:0,conscient:0,explorador:0,nostalgic:0,equilibrat:1};
+ top4.forEach(e=>{
+  if(['friends','boardgames'].includes(e.id))scores.sociable+=2;
+  if(e.id==='trip')scores.explorador+=3;
+  if(['pool','garden','speaker','boardgames'].includes(e.id))scores.experiencial+=2;
+  if(['wardrobe','jewels'].includes(e.id))scores.materialista+=3;
+ });
+ values.forEach(v=>{
+  if(['Les meves amistats','La meva família','La meva mascota'].includes(v))scores.sociable+=2;
+  if(materialValues.includes(v))scores.materialista+=1;
+  if(['Les meves fotografies i vídeos',"Un objecte especial d'un viatge"].includes(v))scores.nostalgic+=3;
+  if(v==='El meu instrument o equip per a la meva afició')scores.experiencial+=2;
+ });
+ if(triggers.some(t=>['Ho veig a les xarxes socials','Altres persones ho tenen',"S'ha posat de moda","M'avorreixo",'Vull premiar-me'].includes(t)))scores.impulsiu+=2;
+ if(triggers.includes('Realment ho necessito')||triggers.includes("Fa temps que ho vull i m'ho he pensat"))scores.conscient+=3;
+ if(freq==='Un cop per setmana o més')scores.impulsiu+=1;
+ if(freq==='Només de tant en tant')scores.conscient+=1;
+ if(need==='Gairebé sempre ho necessito'||need==='Sovint ho necessito')scores.conscient+=1;
+ if(materialCount&&nonMaterialCount)scores.equilibrat+=2;
+ if(top4.some(e=>['friends','boardgames'].includes(e.id))&&top4.some(e=>['wardrobe','jewels'].includes(e.id)))scores.equilibrat+=2;
+ const defs={
+  experiencial:{name:'L’experiencial',icon:'✦',desc:'Et criden les experiències i les activitats que converteixen un dia normal en un record.'},
+  sociable:{name:'El sociable',icon:'♡',desc:'Les teves tries giren sovint al voltant de compartir estones i fer lloc a les persones.'},
+  materialista:{name:'El materialista',icon:'◇',desc:'Els objectes, els accessoris i les coses que pots tenir ocupen un lloc important en les teves prioritats.'},
+  impulsiu:{name:'L’impulsiu',icon:'⚡',desc:'El desig de comprar pot aparèixer per estímuls del moment, tendències o ganes de premiar-te.'},
+  conscient:{name:'El conscient',icon:'✓',desc:'Tendeixes a pensar en la necessitat i a valorar les compres que has meditat.'},
+  explorador:{name:'L’explorador',icon:'⌁',desc:'Et motiva descobrir llocs, sortir de la rutina i viure activitats diferents.'},
+  nostalgic:{name:'El nostàlgic',icon:'▧',desc:'Dones valor als records concrets, les fotografies i els objectes que et connecten amb moments viscuts.'},
+  equilibrat:{name:'L’equilibrat',icon:'◉',desc:'Les teves eleccions combinen diferents prioritats: persones, experiències i coses materials.'}
+ };
+ const key=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0],character=defs[key];
+ $('#resultName').textContent='LA TEVA HISTÒRIA';$('#personaTitle').textContent=character.name;$('#personaLine').textContent=character.desc;
+ $('#mascotIcon').textContent=character.icon;$('#mascotTitle').textContent='Una lectura de les teves tries';$('#mascotDesc').textContent='Aquest perfil resumeix les teves respostes, però no et defineix per complet.';
+
+ let timeText=person
+  ?`Si manteniu aquesta rutina durant ${years} anys, compartiríeu aproximadament ${Math.round(sharedHours/24).toLocaleString('ca-ES')} dies sencers. Al teu dia actual has reservat ${friendsDaily} h per a amics i família.`
+  :`Al teu dia actual has reservat ${friendsDaily} h per a amics i família. No has indicat una persona per calcular el temps compartit.`;
+ const dayText=`De les 24 hores: dormir ${sleepHours} h · estudiar/treballar ${studyHours} h · pantalles ${screenHours} h · amics/família ${friendsDaily} h · aficions/esport ${hobbyHours} h · altres ${otherHours} h.`;
+ const names=top4.map(e=>e.name).join(', '),total=top4.reduce((s,e)=>s+e.price,0);
+ const luxury=top4.filter(e=>['wardrobe','jewels'].includes(e.id));
+ const purchaseText=luxury.length===0
+  ?`No has inclòs les dues opcions més cares (roba i joies de luxe).`
+  :`Has inclòs ${luxury.map(e=>e.name.toLowerCase()).join(' i ')} entre les quatre prioritats.`;
+ const keepText=values.length
+  ?`Materials: ${materialCount}. Records, relacions o éssers vius: ${nonMaterialCount}. Has triat ${values.join(', ')}.`
+  :`No has seleccionat encara què voldries conservar.`;
+ let consumption=`Freqüència: ${freq||'no indicada'} · Despesa: ${spend||'no indicada'} · Necessitat: ${need||'no indicada'}.`;
+ if(triggers.length) consumption+=` Factors: ${triggers.join(', ').toLowerCase()}.`;
+ else consumption+=' No has indicat què activa les ganes de comprar.';
+ const cards=[
+  {label:'EL TEMPS COMPARTIT',title:'El temps que voldries viure',text:timeText},
+  {label:'LES 24 HORES',title:'Com reparteixes el teu dia',text:dayText},
+  {label:'LES TEVES ELECCIONS',title:'Les quatre prioritats',text:`${names}. Cost conjunt estimat: ${total.toLocaleString('ca-ES')} €. ${purchaseText}`},
+  {label:'EL QUE CONSERVARIES',title:'Allò que no voldries perdre',text:keepText},
+  {label:'ELS HÀBITS DE CONSUM',title:'Com decideixes comprar',text:consumption}
+ ];
+ $('#resultCards').innerHTML=cards.map(c=>`<article class="card"><div><small>${c.label}</small><h3>${c.title}</h3><p>${c.text}</p></div></article>`).join('');
+ let recommendation;
+ if(key==='impulsiu')recommendation='Abans de comprar, deixa passar un dia i comprova si encara ho vols.';
+ else if(key==='conscient')recommendation='Mantén l’hàbit de comparar el desig amb la necessitat real.';
+ else if(key==='sociable')recommendation='Concreta una estona aquesta setmana per compartir-la amb algú important.';
+ else if(key==='materialista')recommendation='Prioritza els objectes que faràs servir i que realment valores.';
+ else if(key==='nostalgic')recommendation='Recupera un record i comparteix-lo amb algú que també en formi part.';
+ else if(key==='explorador')recommendation='Tria una activitat nova i assequible per fer aquest mes.';
+ else if(key==='experiencial')recommendation='Reserva al calendari una experiència que et vingui de gust viure.';
+ else recommendation='Tria una prioritat i transforma-la en una acció concreta aquesta setmana.';
+ $('#recommendation').textContent=recommendation;
+ go(6);setTimeout(revealCards,180);
+}
+
+function xmlSafe(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function wrapWords(text,maxChars){
+ const words=String(text||'').trim().split(/\s+/);const lines=[];let line='';
+ for(const word of words){if(!line)line=word;else if((line+' '+word).length<=maxChars)line+=' '+word;else{lines.push(line);line=word;}}
+ if(line)lines.push(line);return lines.length?lines:[''];
+}
+function makeWrappedSVG(){
+ const W=1100,pad=76,gap=24,cardGap=18,inner=W-pad*2;let y=70;const out=[];
+ const rect=(x,yy,w,h,fill,rx=22,stroke='')=>out.push(`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="2"`:''}/>`);
+ const text=(value,x,yy,size,color,weight=400,maxChars=60,lineHeight=size*1.35)=>{const lines=wrapWords(value,maxChars);lines.forEach((line,i)=>out.push(`<text x="${x}" y="${yy+i*lineHeight}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${xmlSafe(line)}</text>`));return yy+lines.length*lineHeight;};
+ rect(0,0,W,3000,'#111914',0); // height corrected after layout
+ // Cover
+ const coverTitle=$('#personaTitle')?.innerText||'El que importa.';
+ const coverDesc=$('#personaLine')?.innerText||'';
+ rect(pad,y,inner,300,'#d0b078',25);text('EL TEU TEMPS · WRAPPED PERSONAL',pad+38,y+48,17,'#384537',700,55);
+ let ty=text(coverTitle,pad+38,y+128,66,'#172019',700,22,72);text(coverDesc,pad+38,ty+10,23,'#172019',400,72,32);y+=330;
+ // Profile
+ const icon=$('#mascotIcon')?.innerText||'✦';const profileTitle=$('#mascotTitle')?.innerText||'';const profileDesc=$('#mascotDesc')?.innerText||'';
+ rect(pad,y,inner,205,'#243128',22,'#39483c');out.push(`<circle cx="${pad+112}" cy="${y+102}" r="72" fill="#d0b078"/>`);text(icon,pad+84,y+126,60,'#172019',700,3);
+ text('EL TEU PERFIL',pad+220,y+54,15,'#d0b078',700,45);let py=text(profileTitle,pad+220,y+100,34,'#f1eddf',700,39,42);text(profileDesc,pad+220,py+5,18,'#c3cec1',400,68,25);y+=235;
+ // Cards
+ const cards=[...document.querySelectorAll('#resultCards .card')];
+ const colW=(inner-cardGap)/2;let rowY=y;let rowMax=0;
+ cards.forEach((card,i)=>{
+  const col=i%2,row=Math.floor(i/2);if(col===0&&i>0){rowY+=rowMax+cardGap;rowMax=0;}
+  const x=pad+col*(colW+cardGap);const label=card.querySelector('small')?.innerText||'';const title=card.querySelector('h3')?.innerText||'';const body=card.querySelector('p')?.innerText||'';
+  const colors=['#d9d5c6','#9eae91','#c9b68f','#e8dfc9','#26362b','#d0b078'];const fill=colors[i%colors.length];
+  const titleLines=wrapWords(title,25),bodyLines=wrapWords(body,49);const h=Math.max(210,94+titleLines.length*37+bodyLines.length*24);
+  rect(x,rowY,colW,h,fill,18);const ink=i===4?'#f1eddf':'#172019';text(label,x+24,rowY+34,13,ink,700,44);let yy=text(title,x+24,rowY+82,29,ink,700,25,36);text(body,x+24,yy+4,17,ink,400,49,24);
+  rowMax=Math.max(rowMax,h);
+ });
+ y=rowY+rowMax+cardGap;
+ const recommendation=$('#recommendation')?.innerText||'';
+ rect(pad,y,inner,160,'#1b261f',20,'#39483c');text('UNA PETITA IDEA PER AL TEU PROPER CAPÍTOL',pad+28,y+42,14,'#d0b078',700,60);text('El temps també es tria.',pad+28,y+83,30,'#f1eddf',700,35);text(recommendation,pad+28,y+120,18,'#c3cec1',400,90,25);y+=195;
+ text('EL TEU TEMPS · UNA EXPERIÈNCIA PER ATURAR-SE I PENSAR',pad,y+8,12,'#aab5a8',700,90);y+=65;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}"><rect width="100%" height="100%" fill="#111914"/>${out.slice(1).join('')}</svg>`;
+}
+async function renderWrappedCanvas(){
+ const svg=makeWrappedSVG();const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);
+ try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});const scale=1.6;const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');ctx.fillStyle='#111914';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas;}finally{URL.revokeObjectURL(url);}
+}
+function saveBlob(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function makeImagePDF(jpegData,widthPx,heightPx){
+ const jpg=Uint8Array.from(atob(jpegData.split(',')[1]),c=>c.charCodeAt(0));const pageW=595.28,pageH=pageW*heightPx/widthPx;
+ const enc=s=>new TextEncoder().encode(s);const chunks=[];let offset=0;const offsets=[0];
+ const add=b=>{chunks.push(b);offset+=b.length;};
+ const obj=(n,parts)=>{offsets[n]=offset;add(enc(`${n} 0 obj\n`));parts.forEach(add);add(enc('\nendobj\n'));};
+ add(enc('%PDF-1.4\n%âãÏÓ\n'));
+ obj(1,[enc('<< /Type /Catalog /Pages 2 0 R >>')]);
+ obj(2,[enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>')]);
+ obj(3,[enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`)]);
+ obj(4,[enc(`<< /Type /XObject /Subtype /Image /Width ${widthPx} /Height ${heightPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`),jpg,enc('\nendstream')]);
+ const stream=enc(`q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im0 Do\nQ`);
+ obj(5,[enc(`<< /Length ${stream.length} >>\nstream\n`),stream,enc('\nendstream')]);
+ const xref=offset;add(enc(`xref\n0 6\n0000000000 65535 f \n`));for(let i=1;i<=5;i++)add(enc(String(offsets[i]).padStart(10,'0')+' 00000 n \n'));add(enc(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function downloadWrappedPDF(){
+ try{const canvas=await renderWrappedCanvas();const jpg=canvas.toDataURL('image/jpeg',0.94);const pdf=makeImagePDF(jpg,canvas.width,canvas.height);saveBlob(pdf,'el-teu-temps-wrapped.pdf');toast('PDF descarregat.');}
+ catch(error){console.error(error);toast('No s’ha pogut generar el PDF en aquest navegador.');}
+}
+async function downloadWrappedImage(){
+ try{const canvas=await renderWrappedCanvas();canvas.toBlob(blob=>{if(blob){saveBlob(blob,'el-teu-temps-wrapped.png');toast('Imatge descarregada.');}else toast('No s’ha pogut crear la imatge.');},'image/png');}
+ catch(error){console.error(error);toast('No s’ha pogut generar la imatge en aquest navegador.');}
+}
+
+</script>
+</body>
+</html>
